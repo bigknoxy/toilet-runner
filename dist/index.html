@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="A 3D endless runner game where you dodge poop obstacles as a toilet paper roll!">
   <meta name="theme-color" content="#1a1a2e">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,18 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Noto+Color+Emoji&family=Poppins:wght@600;700&display=swap"
     rel="stylesheet">
-  <style>
-    /* Reduced motion support */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-  <script type="module" crossorigin src="./assets/index-BVShwRXr.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BJ0ZioYV.css">
+  <style>@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style>
+  <script type="module" crossorigin src="./assets/index-DxalCpNI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C6RGvFN7.css">
 </head>
 
 <body>
@@ -50,7 +41,17 @@
     </div>
   </div>
 
-  <div id="score-display" role="status" aria-live="polite" aria-label="Score">0</div>
+  <!-- Not a live region: this element is rewritten every frame, which turns a
+       screen reader into an unusable firehose. Milestones are announced through
+       #sr-announcer instead. -->
+  <div id="score-display" aria-hidden="true">0</div>
+
+  <!-- Combo streak / multiplier indicator. Not a live region for the same
+       reason as #score-display — it updates too often for a screen reader. -->
+  <div id="combo-display" aria-hidden="true"></div>
+
+  <!-- Polite, low-frequency announcements for screen readers. -->
+  <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Upgrade Indicators HUD -->
   <div id="upgrade-hud" class="upgrade-hud hidden">
@@ -115,6 +116,10 @@
           <button id="stats-button" class="btn btn-nav menu-item" aria-label="Statistics">
             <span class="btn-icon" aria-hidden="true">&#128202;</span>
             <span class="btn-text">Stats</span>
+          </button>
+          <button id="controls-button" class="btn btn-nav menu-item" aria-label="Controls">
+            <span class="btn-icon" aria-hidden="true">&#127918;</span>
+            <span class="btn-text">Controls</span>
           </button>
         </div>
         <div id="app-version" class="app-version"></div>
@@ -274,6 +279,76 @@
       </div>
       <div class="modal-footer shop-footer">
         <button id="back-from-shop-button" class="btn btn-secondary menu-item">&larr; Back</button>
+      </div>
+    </div>
+
+    <!-- First-run "How to Play" Tutorial Overlay -->
+    <div class="modal modal-content" id="tutorial-screen" style="display: none;" role="dialog" aria-label="How to Play" aria-modal="true">
+      <div class="modal-header">
+        <h1>&#127918; How to Play</h1>
+      </div>
+      <div class="modal-body controls-body">
+        <ul class="controls-list" aria-label="Game controls">
+          <li class="control-row">
+            <span class="control-icon" aria-hidden="true">&#8592;&#8594;</span>
+            <span class="control-text">
+              <strong>Move</strong> &mdash; Arrow Left/Right or A/D &middot; swipe left/right
+            </span>
+          </li>
+          <li class="control-row">
+            <span class="control-icon" aria-hidden="true">&#8593;</span>
+            <span class="control-text">
+              <strong>Jump</strong> &mdash; Arrow Up, W, or Space &middot; swipe up
+            </span>
+          </li>
+          <li class="control-row">
+            <span class="control-icon" aria-hidden="true">&#9208;&#65039;</span>
+            <span class="control-text">
+              <strong>Pause</strong> &mdash; Pause button or Escape
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button id="tutorial-dismiss-button" class="btn btn-primary menu-item" aria-label="Got it, start playing">Got it!</button>
+      </div>
+    </div>
+
+    <!-- Controls Reference Screen -->
+    <div class="modal modal-content" id="controls-screen" style="display: none;" role="dialog" aria-label="Controls">
+      <div class="modal-header">
+        <h1>&#127918; Controls</h1>
+      </div>
+      <div class="modal-body controls-body">
+        <ul class="controls-list" aria-label="Game controls">
+          <li class="control-row">
+            <span class="control-icon" aria-hidden="true">&#8592;</span>
+            <span class="control-text">
+              <strong>Move Left</strong> &mdash; Arrow Left / A &middot; swipe left
+            </span>
+          </li>
+          <li class="control-row">
+            <span class="control-icon" aria-hidden="true">&#8594;</span>
+            <span class="control-text">
+              <strong>Move Right</strong> &mdash; Arrow Right / D &middot; swipe right
+            </span>
+          </li>
+          <li class="control-row">
+            <span class="control-icon" aria-hidden="true">&#8593;</span>
+            <span class="control-text">
+              <strong>Jump</strong> &mdash; Arrow Up, W, or Space &middot; swipe up
+            </span>
+          </li>
+          <li class="control-row">
+            <span class="control-icon" aria-hidden="true">&#9208;&#65039;</span>
+            <span class="control-text">
+              <strong>Pause</strong> &mdash; Pause button or Escape
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer controls-footer">
+        <button id="back-from-controls-button" class="btn btn-secondary menu-item">&larr; Back</button>
       </div>
     </div>
   </div>
